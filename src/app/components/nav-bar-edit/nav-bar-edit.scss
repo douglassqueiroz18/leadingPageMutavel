@@ -1,0 +1,60 @@
+// Se as variáveis estiverem no arquivo nav-bar.scss original:
+@import '../nav-bar/nav-bar.scss';
+
+// Ou, se você usa um arquivo global de estilos (ex: src/styles.scss),
+// o Angular geralmente já carrega, mas você pode referenciar o caminho relativo:
+// @import '../../../styles.scss';
+
+.navbar {
+  // Forçamos o estilo da navbar original para a edição
+  // O @import acima já traz as regras da .navbar, .logo, etc.
+
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+  background: white !important; // Para facilitar a edição visual
+  position: relative; // Para não ficar por cima de tudo durante o desenvolvimento do CRUD
+
+  .input-minimal {
+    background: transparent;
+    border: 1px solid transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 800;
+    color: #2c2c2c;
+    width: fit-content;
+    padding: 2px;
+    border-radius: 4px;
+    transition: all 0.2s;
+
+    &:hover, &:focus {
+      border-color: $primary-sofa;
+      background: rgba($primary-sofa, 0.05);
+    }
+
+    &.highlight {
+      color: $primary-sofa;
+      font-weight: 300;
+      width: 80px;
+    }
+  }
+
+  .btn-whatsapp {
+    // Estilo para o input dentro do botão
+    .input-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      width: 140px;
+      cursor: text;
+    }
+  }
+}
+
+.fab-save {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}

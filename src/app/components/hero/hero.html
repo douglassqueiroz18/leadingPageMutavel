@@ -1,0 +1,27 @@
+<section class="hero-container" *ngIf="heroData$ | async as data; else loadingTemplate">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>
+        {{ data.titleStart }}
+        <span>{{ data.highlight }}</span>
+        {{ data.titleEnd }}
+      </h1>
+
+      <p>
+        {{ data.description }}
+      </p>
+
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" class="cta-button" (click)="scrollToFeatures()">
+          Começar Agora <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #loadingTemplate>
+  <div class="loading-spinner">
+    <h1>Carregando...</h1>
+  </div>
+</ng-template>

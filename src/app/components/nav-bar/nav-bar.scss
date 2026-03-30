@@ -1,0 +1,87 @@
+$nav-height: 80px;
+$primary-sofa: #8d6e63; // Marrom que usamos no Hero
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: $nav-height;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+
+  // Estado Inicial: Transparente
+  background: transparent;
+
+  // Estado quando o usuário rola a página
+  &.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    height: 70px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+
+    .logo, .nav-links a { color: #333; }
+  }
+
+  .nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #2c2c2c;
+    cursor: pointer;
+
+    mat-icon { color: $primary-sofa; }
+
+    span span {
+      color: $primary-sofa;
+      font-weight: 300;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+
+    a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: color 0.3s;
+
+      &:hover { color: $primary-sofa; }
+    }
+  }
+
+  .btn-whatsapp {
+    border-radius: 4px;
+    background-color: #2c2c2c;
+    font-weight: 600;
+    padding: 0 20px;
+
+    mat-icon { font-size: 20px; margin-right: 8px; }
+  }
+}
+
+// Mobile
+@media (max-width: 960px) {
+  .nav-links { display: none; } // Ideal seria um menu hambúrguer aqui
+  .navbar { height: 70px; background: white; }
+}

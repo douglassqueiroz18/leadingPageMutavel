@@ -1,0 +1,135 @@
+:host {
+  display: block; // Garante que o componente ocupe espaço
+  width: 100%;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  perspective: 1000px; // Cria a profundidade 3D
+  height: 300px; // Altura fixa para o efeito de pilha
+  overflow: visible; // Essencial para o efeito 3D sair das bordas
+
+  .carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d; // Mantém os elementos filhos em 3D
+  }
+
+  .slide {
+    position: absolute;
+    width: 70%; // Tamanho da imagem central
+    height: 100%;
+    left: 20%; // Centraliza o slide ( (100% - 60%) / 2 )
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backface-visibility: hidden; // Esconde o fundo se girar
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); // Transição suave
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 5px 15px;
+      border-radius: 4px;
+      opacity: 0; // Esconde a legenda por padrão
+      transition: opacity 0.3s;
+    }
+
+    // --- ESTADOS CSS DO EFEITO 3D ---
+
+    // 1. Imagem Central (Ativa)
+    &.active {
+      transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+      z-index: 10;
+      opacity: 1;
+      .caption { opacity: 1; } // Mostra legenda só na central
+    }
+
+    // 2. Imagens Vizinhas (Empurradas para o fundo)
+    &.prev-slide,
+    &.next-slide {
+      z-index: 5;
+      opacity: 0.6; // Ofuscamento (transparência)
+      pointer-events: none; // Desativa cliques nas laterais
+    }
+
+    // Slide à Esquerda (Irmão imediato)
+    &.prev-slide {
+      transform: translate3d(-60%, 0, -200px) scale(0.8) rotateY(15deg);
+    }
+
+    // Slide à Direita (Irmão imediato)
+    &.next-slide {
+      transform: translate3d(60%, 0, -200px) scale(0.8) rotateY(-15deg);
+    }
+
+    // 3. Imagens Escondidas (Todas as outras no fundo)
+    &.hidden-prev {
+      transform: translate3d(-100%, 0, -400px) scale(0.6) rotateY(30deg);
+      opacity: 0; // Totalmente invisível
+      z-index: 1;
+    }
+
+    &.hidden-next {
+      transform: translate3d(100%, 0, -400px) scale(0.6) rotateY(-30deg);
+      opacity: 0; // Totalmente invisível
+      z-index: 1;
+    }
+  }
+
+  // --- ESTILOS ADICIONAIS ---
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20; // Acima das imagens
+    background: rgba(255, 255, 255, 0.6);
+    color: #333;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background 0.3s, transform 0.2s;
+
+    &:hover { background: #fff; transform: translateY(-50%) scale(1.1); }
+    &:active { transform: translateY(-50%) scale(0.95); }
+    &.prev { left: 10px; }
+    &.next { right: 10px; }
+  }
+
+  .indicators {
+    position: absolute;
+    bottom: -30px; // Fora do container para não sobrepor
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 20;
+
+    span {
+      width: 10px;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 50%;
+      cursor: pointer;
+      &.active { background: #333; }
+    }
+  }
+}

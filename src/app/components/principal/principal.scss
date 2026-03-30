@@ -1,0 +1,47 @@
+main {
+  display: flex;
+  align-items: center;
+  // Centralizamos o bloco (Hero + Carrossel) para que nada fique "colado" nas pontas
+  justify-content: center;
+
+  // Reduzimos o gap para eles ficarem bem próximos
+  gap: 10px;
+
+  // Padding igual dos dois lados para centralização perfeita
+  padding: 40px 50px;
+
+  width: 100%;
+  max-width: 1400px; // Evita que em telas UltraWide eles se separem demais
+  margin: 0 auto;    // Centraliza o main na tela
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+app-hero {
+  // Aumente este número para ele "ganhar" a disputa de espaço contra o carrossel
+  flex: 2;
+
+  min-width: 600px;
+
+  // Se quiser que ele tenha uma altura mínima imponente
+  min-height: 500px;
+}
+
+app-carousel {
+  // Mantenha um valor menor aqui para ele ser o "coadjuvante" do Hero
+  flex: 1;
+  width: 400px;
+}
+}
+
+@media (max-width: 1024px) {
+  main {
+    flex-direction: column;
+    padding: 20px;
+    gap: 40px;
+
+    app-carousel {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+}

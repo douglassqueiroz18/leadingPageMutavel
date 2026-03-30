@@ -1,0 +1,17 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <div class="logo" (click)="scrollTo('home')">
+      <mat-icon>weekend</mat-icon>
+      <span>
+        {{ logoText }}<span>{{ logoSuffix }}</span>
+      </span>
+    </div>
+
+    <div class="nav-actions">
+      <button mat-raised-button color="primary" class="btn-whatsapp">
+        <mat-icon>chat</mat-icon>
+        {{ buttonText }}
+      </button>
+    </div>
+  </div>
+</nav>

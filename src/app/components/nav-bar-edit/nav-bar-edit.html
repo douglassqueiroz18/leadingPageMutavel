@@ -1,0 +1,22 @@
+<nav class="navbar scrolled"> <div class="nav-container">
+
+    <div class="logo">
+      <mat-icon>weekend</mat-icon>
+
+      <div class="edit-logo-group">
+        <input class="input-minimal" [(ngModel)]="logoText" placeholder="Nome">
+        <input class="input-minimal highlight" [(ngModel)]="logoSuffix" placeholder="Loja">
+      </div>
+    </div>
+
+    <div class="nav-actions edit-mode">
+      <button mat-raised-button class="btn-whatsapp">
+        <mat-icon>chat</mat-icon>
+        <input class="input-btn" [(ngModel)]="buttonText" placeholder="Texto do Botão">
+      </button>
+
+
+    </div>
+
+  </div>
+</nav>

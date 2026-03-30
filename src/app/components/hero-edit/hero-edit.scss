@@ -1,0 +1,135 @@
+.hero-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 40px 5%;
+  background: radial-gradient(circle at top right, #f0f4ff 0%, #ffffff 50%);
+  overflow: hidden;
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .hero-text {
+    // --- ESTILOS DOS CAMPOS EDITÁVEIS ---
+    .edit-input, .edit-textarea {
+      background: rgba(63, 81, 181, 0.05); // Fundo sutil para indicar edição
+      border: 1px dashed #3f51b5;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      width: 100%;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+        border-style: solid;
+      }
+    }
+
+    .edit-input-inline {
+      width: auto;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .badge {
+      background: rgba(63, 81, 181, 0.1);
+      color: #3f51b5;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column; // Facilita a edição de múltiplas partes
+      gap: 10px;
+
+      span {
+        // Estilo especial para o input dentro do span degradê
+        .edit-input-highlight {
+          color: #3f51b5;
+          background: linear-gradient(45deg, #3f51b5, #2196f3);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          border-bottom: 2px dashed #2196f3;
+        }
+      }
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column; // Para o botão de salvar ficar abaixo
+      gap: 16px;
+      margin-bottom: 40px;
+
+      .save-zone {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+      }
+    }
+
+    // ... manter hero-trust igual ao seu original ...
+    .hero-trust {
+       display: flex;
+       align-items: center;
+       gap: 12px;
+       color: #888;
+       font-size: 0.9rem;
+    }
+  }
+
+  // ... manter hero-visual igual ao seu original ...
+  .hero-visual {
+    position: relative;
+    .main-image-wrapper {
+      position: relative;
+      z-index: 2;
+      .hero-img { width: 100%; border-radius: 24px; }
+    }
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+// Responsividade
+@media (max-width: 960px) {
+  .hero-container .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-visual { display: none; }
+  }
+}
